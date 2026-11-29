@@ -13,6 +13,20 @@ import {
   GenerationResult,
 } from '../../types';
 
+import {
+  LayoutDashboard,
+  BookOpen,
+  Users,
+  Clock,
+  Sliders,
+  CalendarDays,
+  Sparkles,
+  Calendar,
+  AlertTriangle,
+  KeyRound,
+  LogOut,
+} from 'lucide-react';
+
 import { OverviewView } from './OverviewView';
 import { SubjectsView } from './SubjectsView';
 import { TeacherAssignmentsView } from './TeacherAssignmentsView';
@@ -23,16 +37,16 @@ import { GenerateTimetableView } from './GenerateTimetableView';
 import { TimetableReviewView } from './TimetableReviewView';
 import { ConflictCenterView } from './ConflictCenterView';
 
-const NAV: Array<[string, string]> = [
-  ['dash', 'Overview'],
-  ['su', 'Subjects'],
-  ['ta', 'Teacher Assignments'],
-  ['tav', 'Teacher Availability'],
-  ['ru', 'Scheduling Rules'],
-  ['mdc', 'MDC & Minor Template'],
-  ['gen', 'Generate Timetable'],
-  ['tt', 'Timetable'],
-  ['co', 'Conflict Center'],
+const NAV = [
+  { id: 'dash', label: 'Overview', icon: LayoutDashboard },
+  { id: 'su', label: 'Subjects', icon: BookOpen },
+  { id: 'ta', label: 'Teacher Assignments', icon: Users },
+  { id: 'tav', label: 'Teacher Availability', icon: Clock },
+  { id: 'ru', label: 'Scheduling Rules', icon: Sliders },
+  { id: 'mdc', label: 'MDC & Minor Template', icon: CalendarDays },
+  { id: 'gen', label: 'Generate Timetable', icon: Sparkles },
+  { id: 'tt', label: 'Timetable', icon: Calendar },
+  { id: 'co', label: 'Conflict Center', icon: AlertTriangle },
 ];
 
 export const DepartmentWorkspace: React.FC = () => {
@@ -140,8 +154,8 @@ export const DepartmentWorkspace: React.FC = () => {
           } else {
             setActiveTab('co');
           }
-        }, 1000);
-      }, 1800);
+        }, 350);
+      }, 550);
     } catch (err: any) {
       setIsSolving(false);
       toast(err.message);
@@ -199,13 +213,31 @@ export const DepartmentWorkspace: React.FC = () => {
           {catBadge}
         </div>
 
-        {NAV.map(([k, label]) => (
+        {NAV.map(({ id: k, label, icon: Icon }) => (
           <button
             key={k}
             onClick={() => setActiveTab(k)}
             aria-current={activeTab === k ? 'page' : undefined}
           >
-            {label}
+            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
+              <Icon size={16} />
+              <span>{label}</span>
+            </span>
+            {k === 'co' && (conflicts.items?.length || 0) > 0 && (
+              <span
+                style={{
+                  background: 'var(--crit)',
+                  color: '#fff',
+                  borderRadius: '999px',
+                  fontSize: '11px',
+                  padding: '1px 6px',
+                  fontWeight: 700,
+                  marginLeft: 'auto',
+                }}
+              >
+                {conflicts.items.length}
+              </span>
+            )}
           </button>
         ))}
 
@@ -221,11 +253,21 @@ export const DepartmentWorkspace: React.FC = () => {
           <div style={{ marginBottom: '6px' }}>
             Signed in as <b>{user.username}</b>
           </div>
-          <div className="row" style={{ gap: '8px' }}>
-            <button className="btn sm" onClick={() => setIsPasswordModalOpen(true)}>
+          <div className="row" style={{ gap: '6px' }}>
+            <button
+              className="btn sm"
+              onClick={() => setIsPasswordModalOpen(true)}
+              style={{ flex: 1, gap: '5px' }}
+            >
+              <KeyRound size={13} />
               Password
             </button>
-            <button className="btn sm" onClick={logout}>
+            <button
+              className="btn sm"
+              onClick={logout}
+              style={{ flex: 1, gap: '5px' }}
+            >
+              <LogOut size={13} />
               Sign out
             </button>
           </div>

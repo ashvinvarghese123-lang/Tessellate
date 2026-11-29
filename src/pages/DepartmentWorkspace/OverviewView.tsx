@@ -1,4 +1,14 @@
 import React from 'react';
+import {
+  Sparkles,
+  BookOpen,
+  Users,
+  CalendarDays,
+  Calendar,
+  AlertTriangle,
+  CheckCircle2,
+  Layers,
+} from 'lucide-react';
 import { UserMe, SubjectAllocation, Faculty, ConflictResponse } from '../../types';
 
 interface OverviewViewProps {
@@ -32,7 +42,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             Institutional Category: {cat} · Guaranteed Equal Scheduling Priority
           </p>
         </div>
-        <button className="btn p noprint" onClick={() => onNavigate('gen')}>
+        <button className="btn p noprint" onClick={() => onNavigate('gen')} style={{ gap: '7px' }}>
+          <Sparkles size={15} />
           Generate Timetable
         </button>
       </div>
@@ -70,7 +81,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <b>1. Subject Management</b>
                 <div className="sm">Add regular, MDC and Minor subjects offered this semester.</div>
               </div>
-              <button className="btn sm" onClick={() => onNavigate('su')}>
+              <button className="btn sm" onClick={() => onNavigate('su')} style={{ gap: '5px' }}>
+                <BookOpen size={13} />
                 Manage Subjects
               </button>
             </div>
@@ -79,7 +91,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <b>2. Teacher Assignments</b>
                 <div className="sm">Assign teachers and review cross-department workloads.</div>
               </div>
-              <button className="btn sm" onClick={() => onNavigate('ta')}>
+              <button className="btn sm" onClick={() => onNavigate('ta')} style={{ gap: '5px' }}>
+                <Users size={13} />
                 View Teachers
               </button>
             </div>
@@ -88,7 +101,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <b>3. MDC &amp; Minor Template</b>
                 <div className="sm">Fix agreed MDC and Minor periods directly on your schedule.</div>
               </div>
-              <button className="btn sm" onClick={() => onNavigate('mdc')}>
+              <button className="btn sm" onClick={() => onNavigate('mdc')} style={{ gap: '5px' }}>
+                <CalendarDays size={13} />
                 Common Template
               </button>
             </div>
@@ -97,7 +111,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <b>4. Generate Timetable</b>
                 <div className="sm">Solve teacher constraints and produce a valid schedule.</div>
               </div>
-              <button className="btn sm p" onClick={() => onNavigate('gen')}>
+              <button className="btn sm p" onClick={() => onNavigate('gen')} style={{ gap: '5px' }}>
+                <Sparkles size={13} />
                 Generate
               </button>
             </div>
@@ -110,7 +125,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="item">
               <div className="row sp">
                 <b>Teacher Availability</b>
-                <span className="tag ok sm">Synchronized</span>
+                <span className="tag ok sm" style={{ gap: '4px' }}>
+                  <CheckCircle2 size={12} /> Synchronized
+                </span>
               </div>
               <p className="sm" style={{ margin: '4px 0 0' }}>
                 All {faculty.length} college faculty records are checked college-wide. Teachers can never be
@@ -120,7 +137,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="item">
               <div className="row sp">
                 <b>MDC &amp; Minor Slots</b>
-                <span className="tag mdc sm">Department Configured</span>
+                <span className="tag mdc sm" style={{ gap: '4px' }}>
+                  <Calendar size={12} /> Department Configured
+                </span>
               </div>
               <p className="sm" style={{ margin: '4px 0 0' }}>
                 Departments discuss common periods among themselves and fix them directly on their schedule,
@@ -130,7 +149,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="item">
               <div className="row sp">
                 <b>Cross-Department Isolation</b>
-                <span className="tag ok sm">Enforced</span>
+                <span className="tag ok sm" style={{ gap: '4px' }}>
+                  <CheckCircle2 size={12} /> Enforced
+                </span>
               </div>
               <p className="sm" style={{ margin: '4px 0 0' }}>
                 Generating or updating your timetable will never silently overwrite or modify another

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
 
 interface ToastContextType {
   toast: (message: string, isOk?: boolean) => void;
@@ -17,7 +18,7 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setToastData({ message, ok: isOk });
     setTimeout(() => {
       setToastData(null);
-    }, 5000);
+    }, 4000);
   }, []);
 
   return (
@@ -25,7 +26,11 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       {children}
       {toastData && (
         <div className="toast" role="status">
-          <span>{toastData.ok ? '✓ ' : '⚠ '}</span>
+          {toastData.ok ? (
+            <CheckCircle2 size={16} style={{ color: 'var(--acc)', flexShrink: 0 }} />
+          ) : (
+            <AlertTriangle size={16} style={{ color: 'var(--warn)', flexShrink: 0 }} />
+          )}
           <span>{toastData.message}</span>
         </div>
       )}

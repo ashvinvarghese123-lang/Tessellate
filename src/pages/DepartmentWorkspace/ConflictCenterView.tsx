@@ -1,4 +1,15 @@
 import React, { useState } from 'react';
+import {
+  CheckCircle2,
+  AlertTriangle,
+  User,
+  Sparkles,
+  RefreshCw,
+  Wrench,
+  ShieldCheck,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 import { ConflictItem, ConflictResponse, GenerationResult } from '../../types';
 import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
@@ -97,8 +108,8 @@ export const ConflictCenterView: React.FC<ConflictCenterViewProps> = ({
           </p>
         </div>
         {onRefreshData && (
-          <button className="btn sm" onClick={onRefreshData}>
-            ↻ Check for Conflicts
+          <button className="btn sm" onClick={onRefreshData} style={{ gap: '6px' }}>
+            <RefreshCw size={13} /> Check for Conflicts
           </button>
         )}
       </div>
@@ -107,15 +118,26 @@ export const ConflictCenterView: React.FC<ConflictCenterViewProps> = ({
       <div className="card" style={{ marginBottom: '22px' }}>
         <div className="row sp">
           <div>
-            <b>{items.length === 0 ? '✓ All Timetables Conflict-Free' : '⚠️ Action Needed'}</b>
+            <b style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {items.length === 0 ? (
+                <>
+                  <CheckCircle2 size={16} style={{ color: 'var(--acc)' }} /> All Timetables Conflict-Free
+                </>
+              ) : (
+                <>
+                  <AlertTriangle size={16} style={{ color: 'var(--warn)' }} /> Action Needed
+                </>
+              )}
+            </b>
             <div className="sm" style={{ marginTop: '2px' }}>
               {items.length === 0
                 ? 'All teacher allocations and MDC/Minor offerings are synchronized across every department.'
                 : `${items.length} scheduling conflict(s) detected. Use the 1-click Auto-Fix button below to instantly resolve each one.`}
             </div>
           </div>
-          <span className={`tag ${items.length === 0 ? 'ok' : 'c'}`}>
-            {items.length === 0 ? 'All Clear ✓' : `${items.length} Conflict(s)`}
+          <span className={`tag ${items.length === 0 ? 'ok' : 'c'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            {items.length === 0 ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />}
+            {items.length === 0 ? 'All Clear' : `${items.length} Conflict(s)`}
           </span>
         </div>
       </div>
@@ -144,17 +166,23 @@ export const ConflictCenterView: React.FC<ConflictCenterViewProps> = ({
                 <div className="row sp" style={{ marginBottom: '10px' }}>
                   <div className="row" style={{ gap: '8px', flexWrap: 'wrap' }}>
                     {teacherName ? (
-                      <span className="tag p" style={{ fontWeight: 600 }}>
-                        👤 Teacher: {teacherName} {x.faculty_code ? `(${x.faculty_code})` : ''}
+                      <span className="tag p" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <User size={12} /> Teacher: {teacherName} {x.faculty_code ? `(${x.faculty_code})` : ''}
                       </span>
                     ) : (
-                      <span className="tag c">Teacher Conflict</span>
+                      <span className="tag c" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <AlertTriangle size={12} /> Teacher Conflict
+                      </span>
                     )}
 
                     {canFix ? (
-                      <span className="tag ok">1-Click Auto-Fix Available ✓</span>
+                      <span className="tag ok" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <Sparkles size={12} /> 1-Click Auto-Fix Available
+                      </span>
                     ) : (
-                      <span className="tag w">Requires Adjustment</span>
+                      <span className="tag w" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <AlertTriangle size={12} /> Requires Adjustment
+                      </span>
                     )}
                   </div>
                 </div>
@@ -351,8 +379,11 @@ export const ConflictCenterView: React.FC<ConflictCenterViewProps> = ({
           })}
         </div>
       ) : (
-        <div className="empty" style={{ padding: '40px 20px', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '20px', marginBottom: '8px' }}>✓ Zero Teacher Conflicts</h2>
+        <div className="empty" style={{ padding: '48px 20px', textAlign: 'center' }}>
+          <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '50%', background: 'rgba(77, 106, 99, 0.1)', color: 'var(--acc)', marginBottom: '12px' }}>
+            <ShieldCheck size={28} />
+          </div>
+          <h2 style={{ fontSize: '20px', marginBottom: '8px' }}>Zero Teacher Conflicts</h2>
           <p className="sub" style={{ maxWidth: '500px', margin: '0 auto' }}>
             All teacher allocations, classes, and MDC/Minor offerings are synchronized with zero double-booking across the entire college.
           </p>

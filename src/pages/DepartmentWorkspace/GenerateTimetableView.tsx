@@ -1,4 +1,17 @@
 import React, { useState } from 'react';
+import {
+  Sparkles,
+  School,
+  Target,
+  CheckCircle2,
+  AlertTriangle,
+  User,
+  Clock,
+  ArrowRight,
+  ExternalLink,
+  Layers,
+  Calendar,
+} from 'lucide-react';
 import { SubjectAllocation, Faculty, ClassItem, SettingsResponse, ConflictResponse, GenerationResult } from '../../types';
 
 interface GenerateTimetableViewProps {
@@ -77,12 +90,12 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                 outline: 'none',
               }}
             >
-              <option value="">🏫 All Classes (Full Department Timetable)</option>
+              <option value="">All Classes (Full Department Timetable)</option>
               {classes.length > 0 && (
                 <optgroup label="Generate Single Class Separately">
                   {classes.map((c) => (
                     <option key={c.id} value={c.id}>
-                      🎯 {c.name}
+                      {c.name}
                     </option>
                   ))}
                 </optgroup>
@@ -103,7 +116,8 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                   {selectedClass ? selectedClass.name : `Entire Department (${classes.length} classes)`}
                 </div>
               </div>
-              <span className="tag p">
+              <span className="tag p" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                {selectedClass ? <Target size={12} /> : <School size={12} />}
                 {selectedClass ? 'Targeted Class' : 'Department-Wide'}
               </span>
             </div>
@@ -115,8 +129,9 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                   {targetAllocs.length} subjects {selectedClass ? 'in this class' : 'across all classes'}
                 </div>
               </div>
-              <span className={`tag ${hasSubjects ? 'ok' : 'w'}`}>
-                {hasSubjects ? '✓ Ready' : '⚠ Add Subjects'}
+              <span className={`tag ${hasSubjects ? 'ok' : 'w'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                {hasSubjects ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />}
+                {hasSubjects ? 'Ready' : 'Add Subjects'}
               </span>
             </div>
 
@@ -129,8 +144,9 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                     : `${unassigned.length} unassigned subjects`}
                 </div>
               </div>
-              <span className={`tag ${unassigned.length === 0 ? 'ok' : 'c'}`}>
-                {unassigned.length === 0 ? '✓ Ready' : '⚠ Incomplete'}
+              <span className={`tag ${unassigned.length === 0 ? 'ok' : 'c'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                {unassigned.length === 0 ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />}
+                {unassigned.length === 0 ? 'Ready' : 'Incomplete'}
               </span>
             </div>
 
@@ -141,7 +157,9 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                   {settings ? `${settings.config.days.length} working days, ${settings.config.periods.length} periods/day` : 'Loading...'}
                 </div>
               </div>
-              <span className="tag ok">✓ Configured</span>
+              <span className="tag ok" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={12} /> Configured
+              </span>
             </div>
 
             <div className="item row sp">
@@ -149,7 +167,9 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                 <b>Cross-Department Synchronization</b>
                 <div className="sm">Real-time teacher and room locks synced with college</div>
               </div>
-              <span className="tag ok">✓ Synced</span>
+              <span className="tag ok" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <CheckCircle2 size={12} /> Synced
+              </span>
             </div>
           </div>
 
@@ -165,8 +185,9 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
             <button
               className="btn p"
               onClick={() => onGenerate(selectedClassId)}
-              style={{ fontSize: '15px', padding: '12px 28px', minHeight: '48px', fontWeight: 600 }}
+              style={{ fontSize: '15px', padding: '12px 28px', minHeight: '48px', fontWeight: 600, gap: '8px' }}
             >
+              <Sparkles size={16} />
               {selectedClass ? `Generate ${selectedClass.name} Timetable` : 'Generate Full Department Timetable'}
             </button>
           </div>
@@ -178,8 +199,8 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
             {generationResult ? (
               generationResult.status === 'ok' ? (
                 <div style={{ textAlign: 'center', padding: '20px 0' }}>
-                  <span className="tag ok" style={{ fontSize: '14px', padding: '4px 10px' }}>
-                    ✓ Timetable Generated
+                  <span className="tag ok" style={{ fontSize: '13px', padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <CheckCircle2 size={15} /> Timetable Generated
                   </span>
                   <h2 style={{ margin: '14px 0 6px' }}>Valid &amp; Conflict-Free Schedule</h2>
                   <p className="sm" style={{ marginBottom: '8px' }}>
@@ -190,18 +211,18 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                     <b>{generationResult.quality}%</b>
                   </p>
                   <div className="row" style={{ justifyContent: 'center', marginTop: '16px', gap: '10px' }}>
-                    <button className="btn p" onClick={() => onNavigate('tt', selectedClassId)}>
-                      Open Timetable
+                    <button className="btn p" onClick={() => onNavigate('tt', selectedClassId)} style={{ gap: '6px' }}>
+                      <Calendar size={14} /> Open Timetable
                     </button>
-                    <button className="btn" onClick={() => onNavigate('co')}>
-                      Review Conflict Center
+                    <button className="btn" onClick={() => onNavigate('co')} style={{ gap: '6px' }}>
+                      <AlertTriangle size={14} /> Review Conflict Center
                     </button>
                   </div>
                 </div>
               ) : (
                 <div style={{ padding: '10px 0' }}>
-                  <span className="tag c" style={{ fontSize: '14px', padding: '4px 10px' }}>
-                    ⚠ Constraints Could Not Fit
+                  <span className="tag c" style={{ fontSize: '13px', padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <AlertTriangle size={15} /> Constraints Could Not Fit
                   </span>
                   <h2 style={{ margin: '14px 0 6px' }}>Scheduling Bottleneck Detected</h2>
                   <p className="sm">{generationResult.message || 'Could not fit all sessions.'}</p>
@@ -210,8 +231,8 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                       <div className="row sp" style={{ marginBottom: '6px' }}>
                         <span className="tag c">Constraint</span>
                         {i.teacher_name && (
-                          <span className="tag p" style={{ fontWeight: 600 }}>
-                            👤 Teacher: {i.teacher_name} {i.faculty_code ? `(${i.faculty_code})` : ''}
+                          <span className="tag p" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                            <User size={12} /> Teacher: {i.teacher_name} {i.faculty_code ? `(${i.faculty_code})` : ''}
                           </span>
                         )}
                       </div>

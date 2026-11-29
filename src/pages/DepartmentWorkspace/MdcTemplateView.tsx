@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { CheckCircle2, AlertTriangle, CalendarDays, Save } from 'lucide-react';
 import { SubjectAllocation, SlotsOverview, DepartmentConfig } from '../../types';
 import { api, DAYS } from '../../lib/api';
 import { useToast } from '../../components/Toast';
@@ -263,10 +264,16 @@ export const MdcTemplateView: React.FC<MdcTemplateViewProps> = ({ allocations })
                   {config.mdc_slots.length} period(s) designated · {totalMdcReq} weekly session(s) needed
                 </div>
               </div>
-              <span className={`tag ${config.mdc_slots.length >= totalMdcReq ? 'ok' : 'w'}`}>
-                {config.mdc_slots.length >= totalMdcReq
-                  ? '✓ Configured'
-                  : `${config.mdc_slots.length} / ${totalMdcReq}`}
+              <span className={`tag ${config.mdc_slots.length >= totalMdcReq ? 'ok' : 'w'}`} style={{ gap: '4px' }}>
+                {config.mdc_slots.length >= totalMdcReq ? (
+                  <>
+                    <CheckCircle2 size={12} /> Configured
+                  </>
+                ) : (
+                  <>
+                    <AlertTriangle size={12} /> {config.mdc_slots.length} / {totalMdcReq}
+                  </>
+                )}
               </span>
             </div>
             <div className="item row sp">
@@ -276,10 +283,16 @@ export const MdcTemplateView: React.FC<MdcTemplateViewProps> = ({ allocations })
                   {config.minor_slots.length} period(s) designated · {totalMinorReq} weekly session(s) needed
                 </div>
               </div>
-              <span className={`tag ${config.minor_slots.length >= totalMinorReq ? 'ok' : 'w'}`}>
-                {config.minor_slots.length >= totalMinorReq
-                  ? '✓ Configured'
-                  : `${config.minor_slots.length} / ${totalMinorReq}`}
+              <span className={`tag ${config.minor_slots.length >= totalMinorReq ? 'ok' : 'w'}`} style={{ gap: '4px' }}>
+                {config.minor_slots.length >= totalMinorReq ? (
+                  <>
+                    <CheckCircle2 size={12} /> Configured
+                  </>
+                ) : (
+                  <>
+                    <AlertTriangle size={12} /> {config.minor_slots.length} / {totalMinorReq}
+                  </>
+                )}
               </span>
             </div>
 

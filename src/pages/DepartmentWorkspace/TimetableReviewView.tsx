@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Printer, Sparkles, GraduationCap, User } from 'lucide-react';
 import { ClassItem, Faculty, TimetableEntry, DepartmentConfig } from '../../types';
 import { api, DAYS, tmn } from '../../lib/api';
 import { useToast } from '../../components/Toast';
@@ -160,10 +161,12 @@ export const TimetableReviewView: React.FC<TimetableReviewViewProps> = ({
           </p>
         </div>
         <div className="row">
-          <button className="btn" onClick={() => window.print()}>
+          <button className="btn" onClick={() => window.print()} style={{ gap: '6px' }}>
+            <Printer size={14} />
             Print
           </button>
-          <button className="btn p" onClick={() => onNavigate('gen')}>
+          <button className="btn p" onClick={() => onNavigate('gen')} style={{ gap: '6px' }}>
+            <Sparkles size={14} />
             Generate
           </button>
         </div>
@@ -174,13 +177,17 @@ export const TimetableReviewView: React.FC<TimetableReviewViewProps> = ({
           <button
             onClick={() => setMode('class')}
             aria-pressed={mode === 'class'}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
+            <GraduationCap size={14} />
             View by Class
           </button>
           <button
             onClick={() => setMode('teacher')}
             aria-pressed={mode === 'teacher'}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
+            <User size={14} />
             View by Teacher
           </button>
         </div>

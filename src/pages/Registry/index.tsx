@@ -5,6 +5,17 @@ import { Modal } from '../../components/Modal';
 import { api } from '../../lib/api';
 import { Department, Faculty, ClassItem } from '../../types';
 
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  GraduationCap,
+  ShieldCheck,
+  LogOut,
+  Plus,
+  Search,
+} from 'lucide-react';
+
 interface RegistryOverview {
   departments: number;
   faculty: number;
@@ -28,12 +39,12 @@ interface DepartmentAccountItem {
   active: boolean;
 }
 
-const NAV: Array<[string, string]> = [
-  ['dash', 'Dashboard'],
-  ['depts', 'Departments'],
-  ['fac', 'Faculty'],
-  ['cls', 'Classes & Sections'],
-  ['accts', 'Department Accounts'],
+const NAV = [
+  { id: 'dash', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'depts', label: 'Departments', icon: Building2 },
+  { id: 'fac', label: 'Faculty', icon: Users },
+  { id: 'cls', label: 'Classes & Sections', icon: GraduationCap },
+  { id: 'accts', label: 'Department Accounts', icon: ShieldCheck },
 ];
 
 export const Registry: React.FC = () => {
@@ -431,13 +442,16 @@ export const Registry: React.FC = () => {
         <div className="logo">Tessellate</div>
         <div className="reg-badge">College Registry</div>
 
-        {NAV.map(([k, label]) => (
+        {NAV.map(({ id: k, label, icon: Icon }) => (
           <button
             key={k}
             onClick={() => setActiveTab(k)}
             aria-current={activeTab === k ? 'page' : undefined}
           >
-            {label}
+            <span style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
+              <Icon size={16} />
+              <span>{label}</span>
+            </span>
           </button>
         ))}
 
@@ -448,8 +462,9 @@ export const Registry: React.FC = () => {
           <button
             className="btn sm"
             onClick={logout}
-            style={{ width: '100%', minHeight: '34px', fontSize: '13px', display: 'flex', justifyContent: 'center' }}
+            style={{ width: '100%', minHeight: '34px', fontSize: '13px', display: 'flex', justifyContent: 'center', gap: '6px' }}
           >
+            <LogOut size={13} />
             Sign out
           </button>
         </div>
@@ -487,14 +502,14 @@ export const Registry: React.FC = () => {
 
             <div className="row sp" style={{ marginBottom: '24px' }}>
               <div className="row">
-                <button className="btn p" onClick={() => setIsAddDeptOpen(true)}>
-                  + Add Department
+                <button className="btn p" onClick={() => setIsAddDeptOpen(true)} style={{ gap: '6px' }}>
+                  <Plus size={14} /> Add Department
                 </button>
-                <button className="btn" onClick={() => setIsAddFacOpen(true)}>
-                  + Add Faculty
+                <button className="btn" onClick={() => setIsAddFacOpen(true)} style={{ gap: '6px' }}>
+                  <Plus size={14} /> Add Faculty
                 </button>
-                <button className="btn" onClick={() => setIsAddClsOpen(true)}>
-                  + Add Class
+                <button className="btn" onClick={() => setIsAddClsOpen(true)} style={{ gap: '6px' }}>
+                  <Plus size={14} /> Add Class
                 </button>
               </div>
             </div>
@@ -530,8 +545,8 @@ export const Registry: React.FC = () => {
                 <h1>Departments</h1>
                 <p className="sub">Manage college departments and generate secure login accounts.</p>
               </div>
-              <button className="btn p" onClick={() => setIsAddDeptOpen(true)}>
-                + Add Department
+              <button className="btn p" onClick={() => setIsAddDeptOpen(true)} style={{ gap: '6px' }}>
+                <Plus size={14} /> Add Department
               </button>
             </div>
 
@@ -661,8 +676,8 @@ export const Registry: React.FC = () => {
                   double-booking.
                 </p>
               </div>
-              <button className="btn p" onClick={() => setIsAddFacOpen(true)}>
-                + Add Faculty
+              <button className="btn p" onClick={() => setIsAddFacOpen(true)} style={{ gap: '6px' }}>
+                <Plus size={14} /> Add Faculty
               </button>
             </div>
 
@@ -769,8 +784,8 @@ export const Registry: React.FC = () => {
                 <h1>Classes &amp; Sections</h1>
                 <p className="sub">Centrally managed student classes and sections mapped to departments.</p>
               </div>
-              <button className="btn p" onClick={() => setIsAddClsOpen(true)}>
-                + Add Class &amp; Section
+              <button className="btn p" onClick={() => setIsAddClsOpen(true)} style={{ gap: '6px' }}>
+                <Plus size={14} /> Add Class &amp; Section
               </button>
             </div>
 

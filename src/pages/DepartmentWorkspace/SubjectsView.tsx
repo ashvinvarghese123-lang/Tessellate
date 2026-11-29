@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Plus, Trash2, BookOpen } from 'lucide-react';
 import { SubjectAllocation, ClassItem, Faculty } from '../../types';
 import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
@@ -192,7 +193,8 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
             </label>
 
             <label style={{ alignSelf: 'flex-end' }}>
-              <button type="submit" className="btn p" disabled={submitting}>
+              <button type="submit" className="btn p" disabled={submitting} style={{ gap: '5px' }}>
+                <Plus size={15} />
                 Add Subject
               </button>
             </label>
@@ -247,7 +249,8 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
                   </td>
                   <td>
                     <div className="row" style={{ gap: '6px' }}>
-                      <button className="btn sm" onClick={() => handleDelete(a.id)}>
+                      <button className="btn sm danger" onClick={() => handleDelete(a.id)} style={{ gap: '4px' }}>
+                        <Trash2 size={13} />
                         Delete
                       </button>
                     </div>
