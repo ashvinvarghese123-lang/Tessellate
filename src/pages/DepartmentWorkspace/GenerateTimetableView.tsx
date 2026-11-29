@@ -83,11 +83,12 @@ export const GenerateTimetableView: React.FC<GenerateTimetableViewProps> = ({
                 padding: '9px 14px',
                 borderRadius: '8px',
                 border: '1px solid var(--line)',
-                background: 'var(--surface, #fff)',
-                color: 'inherit',
+                background: 'var(--panel)',
+                color: 'var(--ink)',
                 fontSize: '14px',
                 fontWeight: 500,
                 outline: 'none',
+                cursor: 'pointer',
               }}
             >
               <option value="">All Classes (Full Department Timetable)</option>
