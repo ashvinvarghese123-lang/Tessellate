@@ -7,6 +7,7 @@ interface TimetableReviewViewProps {
   classes: ClassItem[];
   faculty: Faculty[];
   config: DepartmentConfig | null;
+  initialClassId?: number | null;
   onNavigate: (view: string) => void;
 }
 
@@ -14,14 +15,22 @@ export const TimetableReviewView: React.FC<TimetableReviewViewProps> = ({
   classes,
   faculty,
   config,
+  initialClassId,
   onNavigate,
 }) => {
   const { toast } = useToast();
   const [mode, setMode] = useState<'class' | 'teacher'>('class');
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(initialClassId || null);
   const [entries, setEntries] = useState<TimetableEntry[]>([]);
   const [draggedId, setDraggedId] = useState<number | null>(null);
   const [overSlot, setOverSlot] = useState<{ day: number; period: number } | null>(null);
+
+  useEffect(() => {
+    if (initialClassId) {
+      setMode('class');
+      setSelectedId(initialClassId);
+    }
+  }, [initialClassId]);
 
   const entities =
     mode === 'class'

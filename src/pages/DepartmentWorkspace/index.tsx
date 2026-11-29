@@ -41,6 +41,7 @@ export const DepartmentWorkspace: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState('dash');
   const [selectedFacultyId, setSelectedFacultyId] = useState<number | null>(null);
+  const [reviewClassId, setReviewClassId] = useState<number | null>(null);
 
   // Department data states
   const [dashboard, setDashboard] = useState<{ sessions?: number }>({});
@@ -106,7 +107,7 @@ export const DepartmentWorkspace: React.FC = () => {
     return null; // Will redirect via auth context / api handler
   }
 
-  const handleGenerate = async () => {
+  const handleGenerate = async (classId?: number | null) => {
     setIsSolving(true);
     setFinalSolveMsg(undefined);
 
@@ -121,7 +122,7 @@ export const DepartmentWorkspace: React.FC = () => {
     try {
       const res = await api<GenerationResult>('/api/generate', {
         method: 'POST',
-        body: {},
+        body: classId ? { class_id: classId } : {},
       });
       setTimeout(() => {
         setFinalSolveMsg(
@@ -132,6 +133,9 @@ export const DepartmentWorkspace: React.FC = () => {
           setGenerationResult(res);
           loadAllData();
           if (res.status === 'ok') {
+            if (classId) {
+              setReviewClassId(classId);
+            }
             setActiveTab('tt');
           } else {
             setActiveTab('co');
@@ -270,12 +274,16 @@ export const DepartmentWorkspace: React.FC = () => {
         {activeTab === 'gen' && (
           <GenerateTimetableView
             allocations={allocations}
+            classes={classes}
             faculty={faculty}
             settings={settings}
             conflicts={conflicts}
             generationResult={generationResult}
             onGenerate={handleGenerate}
-            onNavigate={(v) => setActiveTab(v)}
+            onNavigate={(v, targetClassId) => {
+              if (targetClassId) setReviewClassId(targetClassId);
+              setActiveTab(v);
+            }}
           />
         )}
         {activeTab === 'tt' && (
@@ -283,6 +291,7 @@ export const DepartmentWorkspace: React.FC = () => {
             classes={classes}
             faculty={faculty}
             config={settings ? settings.config : null}
+            initialClassId={reviewClassId}
             onNavigate={(v) => setActiveTab(v)}
           />
         )}
