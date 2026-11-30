@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TESSELLATE – Academic Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --brand-accent: #1E3A8A;
+      --brand-accent-light: #EEF2FF;
+      --teal-accent: #0D9488;
+      --teal-accent-light: #F0FDFA;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --card-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0B0F19;
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Presentation Deck Container (16:9 Aspect Ratio) */
+    .deck-container {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      max-width: 96vw;
+      max-height: 54vw;
+      background-color: var(--bg-primary);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Geometric Tessellation SVG Background Pattern */
+    .tessellation-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: radial-gradient(var(--card-border) 1px, transparent 1px),
+                        radial-gradient(var(--card-border) 1px, var(--bg-primary) 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Decorative Geometric SVG Corner Accent */
+    .tessellation-motif {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 320px;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Progress Bar */
+    .progress-bar-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(226, 232, 240, 0.7);
+      z-index: 100;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-accent) 0%, var(--teal-accent) 100%);
+      width: 12.5%;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Slide Wrapper */
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 44px 56px 40px;
+      display: none;
+      flex-direction: column;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.995); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Header Component */
+    .slide-header {
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background-color: var(--brand-accent-light);
+      color: var(--brand-accent);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border: 1px solid rgba(30, 58, 138, 0.15);
+    }
+
+    .slide-title {
+      font-family: var(--font-heading);
+      font-size: 34px;
+      color: var(--text-dark);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Slide Content Viewport */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      min-height: 0;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+
+    .card.teal-accent {
+      border-top: 3px solid var(--teal-accent);
+    }
+
+    .card.indigo-accent {
+      border-top: 3px solid var(--brand-accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Typography & Utilities */
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title.teal { color: var(--teal-accent); }
+    .card-title.indigo { color: var(--brand-accent); }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--teal-accent);
+    }
+
+    .bullet-list.indigo li::before {
+      background-color: var(--brand-accent);
+    }
+
+    /* Key Terms Highlight Badges */
+    .highlight-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      background: var(--teal-accent-light);
+      color: var(--teal-accent);
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .highlight-pill.indigo {
+      background: var(--brand-accent-light);
+      color: var(--brand-accent);
+    }
+
+    /* Workflow Horizontal Stepper (Slide 5) */
+    .workflow-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+      position: relative;
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      background: var(--brand-accent);
+      color: #FFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Table Component (Slide 8) */
+    .srs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .srs-table th {
+      background: var(--brand-accent-light);
+      color: var(--brand-accent);
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 700;
+      border: 1px solid var(--card-border);
+    }
+
+    .srs-table td {
+      padding: 7px 12px;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .srs-table tr:nth-child(even) td {
+      background: rgba(248, 250, 252, 0.7);
+    }
+
+    /* Navigation Controller Bar */
+    .nav-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 1280px;
+      max-width: 96vw;
+      color: #94A3B8;
+      font-size: 13px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.8);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--brand-accent);
+      color: #FFF;
+      border-color: var(--brand-accent);
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    /* Keyboard Shortcuts Indicator */
+    .keyboard-hint {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #64748B;
+    }
+
+    .kbd {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Print Styles for PDF Export */
+    @media print {
+      body {
+        background: #FFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .nav-bar {
+        display: none !important;
+      }
+      .deck-container {
+        width: 100% !important;
+        height: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        page-break-after: always !important;
+        height: 100vh !important;
+        padding: 40px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide Deck Presentation Screen -->
+  <div class="deck-container">
+    <div class="tessellation-bg"></div>
+
+    <!-- Geometric Interlocking Accent Motif -->
+    <svg class="tessellation-motif" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,0 100,25 100,75 50,100 0,75 0,25" stroke="#1E3A8A" stroke-width="1.5" />
+      <polygon points="50,20 80,35 80,65 50,80 20,65 20,35" stroke="#0D9488" stroke-width="1.2" />
+      <line x1="50" y1="0" x2="50" y2="100" stroke="#1E3A8A" stroke-width="0.8" stroke-dasharray="2 2" />
+      <line x1="0" y1="50" x2="100" y2="50" stroke="#0D9488" stroke-width="0.8" stroke-dasharray="2 2" />
+    </svg>
+
+    <!-- Top Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- ==================== SLIDE 1: Title Slide ==================== -->
+    <section class="slide active" id="slide-1">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px 0;">
+        <div class="slide-badge" style="margin-bottom: 14px;">
+          B.Tech / B.Sc / MCA Academic Project Presentation
+        </div>
+        
+        <h1 style="font-family: var(--font-heading); font-size: 64px; font-weight: 700; color: var(--brand-accent); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 12px;">
+          TESSELLATE
+        </h1>
+        
+        <h2 style="font-size: 24px; font-weight: 600; color: var(--text-dark); margin-bottom: 14px; letter-spacing: -0.01em;">
+          Automated College Timetable Management System
+        </h2>
+        
+        <div style="display: inline-block; padding: 6px 18px; background: var(--teal-accent-light); border: 1px solid rgba(13, 148, 136, 0.25); border-radius: 9999px; margin-bottom: 34px;">
+          <span style="font-size: 15px; font-weight: 600; color: var(--teal-accent);">
+            "Every Department. One Coordinated Timetable. Zero Scheduling Conflicts."
+          </span>
+        </div>
+
+        <!-- Presenter Details Card -->
+        <div class="card" style="width: 100%; max-width: 860px; padding: 18px 28px; text-align: left; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(4px);">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; font-size: 13px;">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--brand-accent); margin-bottom: 4px;">Student Presenter(s)</div>
+              <div style="font-weight: 600; color: var(--text-dark);">[Student Name 1, Student Name 2]</div>
+              <div style="color: var(--text-muted); font-size: 12px; margin-top: 2px;">Reg. No: [Reg. No. 1, Reg. No. 2]</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--brand-accent); margin-bottom: 4px;">Project Guide</div>
+              <div style="font-weight: 600; color: var(--text-dark);">[Guide Name]</div>
+              <div style="color: var(--text-muted); font-size: 12px; margin-top: 2px;">[Designation / Faculty Advisor]</div>
+            </div>
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--brand-accent); margin-bottom: 4px;">Department & Institution</div>
+              <div style="font-weight: 600; color: var(--text-dark);">Dept. of Computer Science</div>
+              <div style="color: var(--text-muted); font-size: 12px; margin-top: 2px;">Academic Year 2026 – 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: Introduction ==================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-badge">01. Project Background</div>
+        <h2 class="slide-title">Introduction</h2>
+        <p class="slide-subtitle">Bridging mathematical geometry and multi-department institutional timetable synchronization.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Column 1: Mathematical Concept -->
+          <div class="card teal-accent">
+            <h3 class="card-title teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              The Mathematical Tessellation Concept
+            </h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Geometric Principle:</strong> In geometry, <span class="highlight-pill">tessellation</span> arranges shapes together with <strong>zero gaps and zero overlaps</strong> across a continuous plane.
+              </li>
+              <li>
+                <strong>Application to College Scheduling:</strong> Each department's schedule is treated as an interlocking tile. TESSELLATE fits every department into one unified master schedule with <strong>zero teacher double-booking</strong> and <strong>zero time clashes</strong>.
+              </li>
+              <li>
+                <strong>Harmonious Independence:</strong> Provides individual departmental autonomy while guaranteeing college-wide mathematical alignment.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: What TESSELLATE Does -->
+          <div class="card indigo-accent">
+            <h3 class="card-title indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              What TESSELLATE Does
+            </h3>
+            <ul class="bullet-list indigo">
+              <li>
+                <strong>Unified Coordination:</strong> Coordinates independent departments (both <span class="highlight-pill indigo">Aided</span> and <span class="highlight-pill indigo">Self-Financing</span>) under a single synchronized college registry.
+              </li>
+              <li>
+                <strong>Centralized Faculty Synchronization:</strong> Centralizes faculty availability across the entire college while giving each department an autonomous, equal-priority workspace.
+              </li>
+              <li>
+                <strong>Automated Constraint Scheduling:</strong> Automates conflict-free timetable generation using mathematical constraint programming powered by <span class="highlight-pill indigo">Google OR-Tools CP-SAT</span>.
+              </li>
+              <li>
+                <strong>Curricular Alignment (NEP):</strong> Seamlessly aligns college-wide <span class="highlight-pill">MDC & Minor Common Slots</span> for cross-department student attendance.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: Problem Statement ==================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-badge">02. Core Challenges</div>
+        <h2 class="slide-title">Problem Statement</h2>
+        <p class="slide-subtitle">Three critical bottlenecks that make conventional college timetable planning vulnerable to failure.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <!-- Card 1 -->
+          <div class="card indigo-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Bottleneck 01</div>
+            <h3 class="card-title" style="font-size: 15.5px; line-height: 1.3;">Cross-Department Faculty Double-Booking</h3>
+            <ul class="bullet-list indigo" style="font-size: 13px;">
+              <li>Teachers frequently handle classes across multiple departments (e.g., Mathematics faculty teaching Statistics for Computer Science).</li>
+              <li>Decentralized departmental planning operates blindly without visibility into other departments' schedules.</li>
+              <li>Results in the <strong>same teacher being scheduled in two departments at the exact same hour</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card teal-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--teal-accent); text-transform: uppercase; margin-bottom: 4px;">Bottleneck 02</div>
+            <h3 class="card-title" style="font-size: 15.5px; line-height: 1.3;">Coordination of MDC & Minor Slots</h3>
+            <ul class="bullet-list" style="font-size: 13px;">
+              <li>National Education Policy (<span class="highlight-pill">NEP</span>) guidelines mandate that students take MDC and Minor courses outside their parent department.</li>
+              <li>Without aligned college-wide common slots, departments schedule electives at conflicting hours.</li>
+              <li>Students are physically <strong>blocked from attending mandatory multidisciplinary lectures</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card indigo-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Bottleneck 03</div>
+            <h3 class="card-title" style="font-size: 15.5px; line-height: 1.3;">Fragile Manual Timetable Adjustments</h3>
+            <ul class="bullet-list indigo" style="font-size: 13px;">
+              <li>Manual rescheduling or paper-based edits in one department lack live multi-department validation.</li>
+              <li>Moving a single lecture creates <strong>hidden ripple-effect clashes</strong> in shared faculty schedules.</li>
+              <li>Discrepancies remain completely unnoticed until semester lectures commence.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: Existing System & Limitations ==================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-badge">03. Comparative Analysis</div>
+        <h2 class="slide-title">Existing System & Limitations</h2>
+        <p class="slide-subtitle">Current manual practices and why conventional isolated methods fail in modern colleges.</p>
+      </div>
+      <div class="slide-body" style="gap: 16px;">
+        <!-- Top Section: Traditional Methods -->
+        <div class="card" style="padding: 14px 20px; background: #FFF;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Traditional Methods Overview</div>
+          <div style="display: flex; gap: 24px; font-size: 13px; color: var(--text-muted);">
+            <div>• Manual pen-and-paper preparation and static charts pinned on department notice boards.</div>
+            <div>• Disconnected Microsoft Excel / Google Sheets spreadsheets managed in departmental silos.</div>
+            <div>• Standalone timetable software operating in isolation without institutional awareness.</div>
+          </div>
+        </div>
+
+        <!-- Bottom Section: 2x2 Grid of Limitations -->
+        <div class="grid-2x2">
+          <div class="card" style="padding: 14px 18px; border-left: 3px solid #EF4444;">
+            <div style="font-weight: 700; font-size: 14px; color: #DC2626; margin-bottom: 4px;">1. Zero Cross-Department Visibility</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+              Department A cannot verify if a shared teacher is already booked in Department B. Lack of unified state makes coordination dependent on manual phone calls.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px 18px; border-left: 3px solid #F59E0B;">
+            <div style="font-weight: 700; font-size: 14px; color: #D97706; margin-bottom: 4px;">2. Asymmetric Department Priority</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+              Aided or larger departments conventionally book shared teachers first, leaving Self-Financing departments with fragmented, clashing, or unsolvable schedules.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px 18px; border-left: 3px solid #EF4444;">
+            <div style="font-weight: 700; font-size: 14px; color: #DC2626; margin-bottom: 4px;">3. Human Error & High Latency</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+              Cross-checking dozens of faculty workloads across 10+ departments manually takes days or weeks and remains inherently prone to human oversight.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px 18px; border-left: 3px solid #F59E0B;">
+            <div style="font-weight: 700; font-size: 14px; color: #D97706; margin-bottom: 4px;">4. No Live Conflict Detection</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+              Manual post-generation adjustments bypass validation, silently introducing teacher double-bookings that disrupt classroom lectures unannounced.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: Proposed System Architecture & Workflow ==================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-badge">04. Solution Design</div>
+        <h2 class="slide-title">Proposed Architecture & 5-Step Workflow</h2>
+        <p class="slide-subtitle">A seamless pipeline from registry synchronization to mathematical constraint solving and diagnostics.</p>
+      </div>
+      <div class="slide-body">
+        <div class="workflow-container">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Department Auth & Workspaces</div>
+            <div class="step-desc">
+              • Dedicated login issued by College Registry with secure session cookies.<br><br>
+              • <span class="highlight-pill indigo">Equal Priority</span>: Aided and Self-Financing depts receive identical solver fairness and data isolation.
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Faculty Identity & Sync</div>
+            <div class="step-desc">
+              • Unique global IDs (<span class="highlight-pill">FAC-001</span>) eliminate duplicate faculty profiles.<br><br>
+              • Real-time synchronization of unavailable periods and weekly session workload caps college-wide.
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">3-Tier Subjects & MDC Slots</div>
+            <div class="step-desc">
+              • <strong>Regular Core:</strong> Scheduled in standard departmental periods.<br><br>
+              • <strong>MDC & Minor:</strong> Fixed into standardized, college-synchronized common time slots.
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card" style="border-top: 3px solid var(--teal-accent);">
+            <div class="step-number" style="background: var(--teal-accent);">4</div>
+            <div class="step-title">CP-SAT Solver Engine</div>
+            <div class="step-desc">
+              • <span class="highlight-pill">Google OR-Tools CP-SAT</span>.<br><br>
+              • <strong>Hard Rules:</strong> Zero clashes, availability limits, locked MDC slots.<br><br>
+              • <strong>Soft Rules:</strong> Subject spread, gap reduction, balanced daily sessions.
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-card">
+            <div class="step-number">5</div>
+            <div class="step-title">Diagnostics & Auto-Fix</div>
+            <div class="step-desc">
+              • Plain-English conflict diagnostics naming the busy teacher and clashing slot.<br><br>
+              • <strong>1-Click Auto-Fix Engine</strong> moves sessions to safe, verified conflict-free periods.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: Feasibility Study ==================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-badge">05. Project Viability</div>
+        <h2 class="slide-title">Feasibility Study</h2>
+        <p class="slide-subtitle">Evaluating the technical viability, operational simplicity, and economic efficiency of TESSELLATE.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <!-- Pillar 1: Technical -->
+          <div class="card indigo-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Pillar 01</div>
+            <h3 class="card-title indigo">Technical Feasibility</h3>
+            <ul class="bullet-list indigo">
+              <li>
+                <strong>Solver Engine:</strong> Constraint Satisfaction Problem (<span class="highlight-pill indigo">CSP</span>) solver using <strong>Google OR-Tools CP-SAT</strong>, producing optimal schedules in seconds.
+              </li>
+              <li>
+                <strong>FastAPI (Python 3.11+):</strong> High-performance asynchronous REST API with Pydantic validation.
+              </li>
+              <li>
+                <strong>React 18 & TypeScript:</strong> Type-safe frontend built with Vite for instant, responsive UI updates.
+              </li>
+              <li>
+                <strong>PostgreSQL Locking:</strong> Transactional advisory locks (<span class="highlight-pill indigo">pg_advisory_xact_lock</span>) ensure concurrent multi-user safety.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2: Operational -->
+          <div class="card teal-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--teal-accent); text-transform: uppercase; margin-bottom: 4px;">Pillar 02</div>
+            <h3 class="card-title teal">Operational Feasibility</h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Streamlined Departmental UX:</strong> Focuses strictly on core academic entities: <em>Subjects, Teachers, Rules, Common Slots,</em> and <em>Generate Timetable</em>.
+              </li>
+              <li>
+                <strong>Zero Complex Overhead:</strong> Eliminates student elective cart complexity and physical room sensor tracking, keeping faculty workflow practical.
+              </li>
+              <li>
+                <strong>Immediate Adoption:</strong> Requires zero specialized operator training; intuitive web application accessible on any browser.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3: Economic -->
+          <div class="card indigo-accent">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Pillar 03</div>
+            <h3 class="card-title indigo">Economic Feasibility</h3>
+            <ul class="bullet-list indigo">
+              <li>
+                <strong>100% Open-Source Stack:</strong> Built entirely on open-source libraries (React, FastAPI, PostgreSQL, OR-Tools) with <strong>zero software licensing fees</strong>.
+              </li>
+              <li>
+                <strong>Zero Expensive Hardware:</strong> Deployable on low-cost or free-tier cloud infrastructure:
+                <br>• Frontend: <strong>Vercel</strong>
+                <br>• Backend: <strong>Render</strong>
+                <br>• Database: <strong>Neon / PostgreSQL</strong>
+              </li>
+              <li>
+                <strong>High Cost Savings:</strong> Replaces weeks of manual scheduling labor with automated institutional generation.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: Advantages and Limitations ==================== -->
+    <section class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-badge">06. System Scope & Trade-offs</div>
+        <h2 class="slide-title">Advantages and Deliberate Scope Boundaries</h2>
+        <p class="slide-subtitle">Clear strengths and deliberate engineering boundaries that maintain system reliability and focus.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Advantages -->
+          <div class="card teal-accent">
+            <h3 class="card-title teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Key System Advantages
+            </h3>
+            <ul class="bullet-list">
+              <li>
+                <strong>Guaranteed Zero Double-Booking:</strong> Cross-department teacher clashes are mathematically prevented before any timetable is persisted.
+              </li>
+              <li>
+                <strong>Equal-Priority Scheduling:</strong> Mathematical fairness constraints ensure Aided and Self-Financing departments receive balanced slot distribution.
+              </li>
+              <li>
+                <strong>Synchronized MDC & Minor Slots:</strong> Unifies cross-department elective offerings into agreed college-wide time windows.
+              </li>
+              <li>
+                <strong>Safe Interactive Editing:</strong> Live validation inspects every manual drag-and-drop swap against the full institutional database before saving.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Deliberate Scope Boundaries -->
+          <div class="card indigo-accent">
+            <h3 class="card-title indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              Deliberate Scope Boundaries (Intentional)
+            </h3>
+            <ul class="bullet-list indigo">
+              <li>
+                <strong>No Physical Room / Lab Capacity Tracking:</strong> Prioritizes conflict-free faculty time synchronization over physical seating capacity management.
+              </li>
+              <li>
+                <strong>No Individual Student Elective Enrollment:</strong> Focuses strictly on master departmental subject and faculty schedules rather than individual student elective carts.
+              </li>
+              <li>
+                <strong>No Cumbersome Role Hierarchy:</strong> Keeps permissions simple and effective: Central Registry manages master records, and autonomous departments manage their schedules.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: System Requirements Specification (SRS) ==================== -->
+    <section class="slide" id="slide-8">
+      <div class="slide-header">
+        <div class="slide-badge">07. Engineering Specifications</div>
+        <h2 class="slide-title">System Requirements Specification (SRS)</h2>
+        <p class="slide-subtitle">Functional, non-functional, and environmental specifications of the TESSELLATE system.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="align-items: stretch;">
+          <!-- Functional Requirements -->
+          <div class="card indigo-accent" style="padding: 16px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Block 01</div>
+            <h3 class="card-title indigo" style="font-size: 14.5px; margin-bottom: 8px;">Functional Requirements</h3>
+            <ul class="bullet-list indigo" style="font-size: 12px; gap: 6px;">
+              <li><strong>Secure Authentication:</strong> Department login, secure cookies, and password reset.</li>
+              <li><strong>Faculty Registry:</strong> Centralized IDs, availability matrices, and weekly workload limits.</li>
+              <li><strong>3-Tier Subjects:</strong> Regular, MDC, and Minor course mapping with session counts.</li>
+              <li><strong>Configurable Rules:</strong> Working days, period time bands, and mandatory free periods.</li>
+              <li><strong>MDC/Minor Matrix:</strong> College-wide template with drag-and-drop course assignment.</li>
+              <li><strong>Automated Solver:</strong> CP-SAT timetable generation with bottleneck diagnostics.</li>
+              <li><strong>Interactive Editor:</strong> Live clash detection and 1-click clash resolution.</li>
+            </ul>
+          </div>
+
+          <!-- Non-Functional Requirements -->
+          <div class="card teal-accent" style="padding: 16px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--teal-accent); text-transform: uppercase; margin-bottom: 4px;">Block 02</div>
+            <h3 class="card-title teal" style="font-size: 14.5px; margin-bottom: 8px;">Non-Functional Requirements</h3>
+            <ul class="bullet-list" style="font-size: 12px; gap: 8px;">
+              <li>
+                <strong>Security & Data Isolation:</strong> Strict tenant isolation per department, HTTP-only SameSite cookies, and parameterized SQL queries.
+              </li>
+              <li>
+                <strong>Concurrency Control:</strong> PostgreSQL advisory transaction locks (<span class="highlight-pill">pg_advisory_xact_lock</span>) eliminate race conditions.
+              </li>
+              <li>
+                <strong>High Performance:</strong> Mathematical solver execution under <strong>20–30 seconds</strong>; instant live move validation in <strong>under 100 ms</strong>.
+              </li>
+              <li>
+                <strong>Data Integrity:</strong> Atomic database transactions prevent partial or corrupted timetable saves.
+              </li>
+            </ul>
+          </div>
+
+          <!-- System Environment Table -->
+          <div class="card indigo-accent" style="padding: 16px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 4px;">Block 03</div>
+            <h3 class="card-title indigo" style="font-size: 14.5px; margin-bottom: 8px;">System Environment</h3>
+            <table class="srs-table">
+              <tr>
+                <th style="width: 38%;">Component</th>
+                <th>Technology</th>
+              </tr>
+              <tr>
+                <td><strong>Frontend</strong></td>
+                <td>React 18, TypeScript, Vite</td>
+              </tr>
+              <tr>
+                <td><strong>Backend</strong></td>
+                <td>Python 3.11+, FastAPI, Uvicorn</td>
+              </tr>
+              <tr>
+                <td><strong>Solver</strong></td>
+                <td>Google OR-Tools (CP-SAT)</td>
+              </tr>
+              <tr>
+                <td><strong>Database</strong></td>
+                <td>PostgreSQL 15+ (psycopg v3)</td>
+              </tr>
+              <tr>
+                <td><strong>Hosting</strong></td>
+                <td>Vercel (UI) & Render (API)</td>
+              </tr>
+              <tr>
+                <td><strong>Client</strong></td>
+                <td>Chrome, Edge, Firefox, Safari</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom Navigation Controller -->
+  <div class="nav-bar">
+    <div class="keyboard-hint">
+      <span>Navigate: <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">Space</span></span>
+      <span>Full Screen: <span class="kbd">F</span></span>
+    </div>
+
+    <div class="slide-counter" id="slideCounter">Slide 01 of 08</div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Previous</button>
+      <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next →</button>
+      <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+      <button class="nav-btn" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      document.querySelectorAll('.slide').forEach((slide, i) => {
+        slide.classList.toggle('active', i + 1 === currentSlide);
+      });
+
+      document.getElementById('slideCounter').innerText = `Slide 0${currentSlide} of 0${totalSlides}`;
+      document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      document.getElementById('prevBtn').disabled = (currentSlide === 1);
+      document.getElementById('nextBtn').innerText = (currentSlide === totalSlides) ? 'Finish' : 'Next →';
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      } else {
+        showSlide(1);
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key >= '1' && e.key <= '8') {
+        showSlide(parseInt(e.key));
+      }
+    });
+
+    // Touch Swipe Navigation for mobile & tablets
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 50) nextSlide();
+      if (touchEndX > touchStartX + 50) prevSlide();
+    });
+
+    showSlide(1);
+  </script>
+</body>
+</html>
